@@ -16,4 +16,5 @@ export interface List {
   tasks?: Task[];
   createdAt: string;
   updatedAt: string;
+  isOwner?: boolean;
 }

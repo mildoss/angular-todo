@@ -1,5 +1,5 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
-import {ActivatedRoute, RouterLink} from '@angular/router';
+import {ActivatedRoute, Router, RouterLink} from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { ListsService } from '../../../lists/services/lists';
 import { TasksService } from '../../services/tasks';
@@ -15,6 +15,7 @@ import { toast } from 'ngx-sonner';
 })
 export class ListDetailComponent implements OnInit {
   private route = inject(ActivatedRoute);
+  private router = inject(Router);
   private listsService = inject(ListsService);
   private tasksService = inject(TasksService);
 
@@ -32,7 +33,10 @@ export class ListDetailComponent implements OnInit {
   loadList() {
     this.listsService.getListById(this.listId).subscribe({
       next: (data) => this.list.set(data),
-      error: () => toast.error('Не удалось загрузить список')
+      error: () => {
+        toast.error('Нет доступа к списку или он удален');
+        void this.router.navigate(['/lists']);
+      }
     });
   }
 
@@ -63,6 +67,23 @@ export class ListDetailComponent implements OnInit {
         toast.success('Задача удалена');
       },
       error: () => toast.error('Ошибка при удалении задачи')
+    });
+  }
+
+  togglePublicAccess(event: Event) {
+    const isChecked = (event.target as HTMLInputElement).checked;
+    const currentList = this.list();
+    if (!currentList) return;
+
+    this.listsService.togglePublic(currentList.id, isChecked).subscribe({
+      next: () => {
+        this.list.update(l => l ? { ...l, isPublic: isChecked } : null);
+        toast.success(isChecked ? 'Список стал публичным' : 'Список скрыт');
+      },
+      error: () => {
+        (event.target as HTMLInputElement).checked = !isChecked;
+        toast.error('Ошибка при обновлении');
+      }
     });
   }
 }

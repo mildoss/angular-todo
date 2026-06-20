@@ -25,4 +25,8 @@ export class ListsService {
   getListById(id: string) {
     return this.http.get<List>(`${this.apiUrl}/${id}`);
   }
+
+  togglePublic(id: string, isPublic: boolean) {
+    return this.http.patch(`${this.apiUrl}/${id}`, { isPublic });
+  }
 }

@@ -15,14 +15,37 @@
   text-decoration: underline;
 }
 
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
 .list-title {
   font-size: 2rem;
-  margin-bottom: 2rem;
+  margin: 0;
   color: #111827;
+}
+
+.public-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  background: #e5e7eb;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+}
+
+.public-toggle span {
+  font-size: 0.875rem;
+  font-weight: 500;
 }
 
 .task-form {
   display: flex;
+  align-items: flex-end;
   gap: 1rem;
   margin-bottom: 2rem;
 }
@@ -35,13 +58,18 @@
   outline: none;
 }
 
+.tasks-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
 .task-item {
   display: flex;
   align-items: center;
   padding: 1rem;
   background: white;
   border-radius: 8px;
-  margin-bottom: 0.5rem;
   box-shadow: 0 1px 3px rgba(0,0,0,0.1);
   gap: 1rem;
 }
@@ -60,6 +88,18 @@
 .task-title.completed {
   text-decoration: line-through;
   color: #9ca3af;
+}
+
+.btn-delete {
+  color: #ef4444;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.empty-tasks-msg {
+  text-align: center;
+  color: #6b7280;
 }
 
 .btn-primary {
@@ -82,11 +122,4 @@
 .btn-primary:disabled {
   background-color: #9ca3af;
   cursor: not-allowed;
-}
-
-.btn-delete {
-  color: #ef4444;
-  background: none;
-  border: none;
-  cursor: pointer;
 }

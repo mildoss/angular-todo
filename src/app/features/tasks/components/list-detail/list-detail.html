@@ -2,19 +2,38 @@
   <a routerLink="/lists" class="back-link">← К спискам</a>
 
   @if (list()) {
-    <h2 class="list-title">{{ list()?.title }}</h2>
+    <div class="list-header">
+      <h2 class="list-title">{{ list()?.title }}</h2>
 
-    <div class="task-form">
-      <input
-        [(ngModel)]="newTaskTitle"
-        (keyup.enter)="addTask()"
-        placeholder="Что нужно сделать?"
-        class="task-input"
-      >
-      <button (click)="addTask()" [disabled]="!newTaskTitle.trim()" class="btn-primary">
-        Добавить
-      </button>
+      @if (list()?.isOwner) {
+        <label class="public-toggle">
+          <input
+            type="checkbox"
+            [checked]="list()?.isPublic"
+            (change)="togglePublicAccess($event)"
+          >
+          <span>Публичный доступ</span>
+        </label>
+      } @else if (list()?.isPublic) {
+        <span style="padding: 0.5rem 1rem; background: #d1fae5; color: #065f46; border-radius: 8px; font-size: 0.875rem; font-weight: 500;">
+          Режим просмотра
+        </span>
+      }
     </div>
+
+    @if (list()?.isOwner) {
+      <div class="task-form">
+        <input
+          [(ngModel)]="newTaskTitle"
+          (keyup.enter)="addTask()"
+          placeholder="Что нужно сделать?"
+          class="task-input"
+        >
+        <button (click)="addTask()" [disabled]="!newTaskTitle.trim()" class="btn-primary">
+          Добавить
+        </button>
+      </div>
+    }
 
     <div class="tasks-container">
       @for (task of list()?.tasks; track task.id) {
@@ -23,15 +42,19 @@
             type="checkbox"
             class="task-checkbox"
             [checked]="task.isCompleted"
+            [disabled]="!list()?.isOwner"
             (change)="toggleTask(task.id, task.isCompleted)"
           >
           <span class="task-title" [class.completed]="task.isCompleted">
             {{ task.title }}
           </span>
-          <button class="btn-delete" (click)="deleteTask(task.id)">Удалить</button>
+
+          @if (list()?.isOwner) {
+            <button class="btn-delete" (click)="deleteTask(task.id)">Удалить</button>
+          }
         </div>
       } @empty {
-        <p style="text-align: center; color: #6b7280;">В этом списке пока нет задач.</p>
+        <p class="empty-tasks-msg">В этом списке пока нет задач.</p>
       }
     </div>
   } @else {
