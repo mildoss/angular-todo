@@ -1,0 +1,30 @@
+<div class="auth-container">
+  <h2 class="auth-title">С возвращением!</h2>
+
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="auth-form">
+
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" formControlName="email" placeholder="example@mail.com">
+      @if (loginForm.get('email')?.touched && loginForm.get('email')?.invalid) {
+        <span class="error-text">Введите корректный email</span>
+      }
+    </div>
+
+    <div class="form-group">
+      <label>Пароль</label>
+      <input type="password" formControlName="password" placeholder="******">
+      @if (loginForm.get('password')?.touched && loginForm.get('password')?.invalid) {
+        <span class="error-text">Пароль обязателен</span>
+      }
+    </div>
+
+    <button type="submit" [disabled]="loginForm.invalid" class="btn-primary">
+      Войти
+    </button>
+  </form>
+
+  <div class="auth-links">
+    Нет аккаунта? <a routerLink="/register">Зарегистрироваться</a>
+  </div>
+</div>
