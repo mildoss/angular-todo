@@ -1,0 +1,19 @@
+<div class="container">
+  <h2 class="dashboard-title">Мои списки</h2>
+
+  <div class="create-form">
+    <input [(ngModel)]="newListTitle" placeholder="Название нового списка..." class="input-field">
+    <button (click)="createList()" [disabled]="!newListTitle.trim()" class="btn-primary">Добавить</button>
+  </div>
+
+  <div class="lists-container">
+    @for (list of lists(); track list.id) {
+      <div class="list-card">
+        <div class="list-title" (click)="openList(list.id)">{{ list.title }}</div>
+        <button class="btn-delete" (click)="deleteList(list.id)">Удалить</button>
+      </div>
+    } @empty {
+      <p class="empty-msg">У вас пока нет списков.</p>
+    }
+  </div>
+</div>
