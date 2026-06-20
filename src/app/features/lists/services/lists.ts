@@ -29,4 +29,8 @@ export class ListsService {
   togglePublic(id: string, isPublic: boolean) {
     return this.http.patch(`${this.apiUrl}/${id}`, { isPublic });
   }
+
+  toggleShared(id: string, isShared: boolean) {
+    return this.http.patch(`${this.apiUrl}/${id}`, { isShared });
+  }
 }
